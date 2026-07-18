@@ -1,0 +1,24 @@
+import datetime
+import json
+
+from app.scrapers.twse import get_dividend_policy
+from app.utils.helpers import roc_to_ce
+
+def get_formatted_dividend_policy():
+    dplist = get_dividend_policy()
+    arr = []
+    for dp in dplist:
+        date = roc_to_ce(dp['Date'])
+        arr.append({
+            'Date': datetime.datetime(int(date[0:4]), int(date[4:6]), int(date[6:8])),
+            'Code': dp['Code'],
+            "Name": dp['Name'],
+            "Exdividend": dp['Exdividend'], 
+            "StockDividendRatio": dp['StockDividendRatio'],
+            "CashDividend": dp['CashDividend']
+        })
+
+    arr.sort(key=lambda k: k.get('Date'), reverse=False)
+    for i in arr:
+        i['Date'] = i['Date'].strftime('%Y-%m-%d')
+    return json.dumps(arr, default=lambda o: o.encode(), indent=4, ensure_ascii=False)
