@@ -1,4 +1,5 @@
 # stock_secretary
+```text
 ├── app/
 │   ├── __init__.py          # 初始化Flask與擴充套件
 │   ├── routes.py            # API路由(Controller層)
@@ -13,3 +14,4 @@
 ├── config.py                # 全域設定檔(開發、測試、正式環境配置)
 ├── requirements.txt         # 專案依賴套件清單
 └── run.py                   # 程式啟動進入點
+```
