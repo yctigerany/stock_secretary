@@ -1,8 +1,7 @@
 import datetime
 import json
 
-from app.scrapers.histock import recent_performance
-from app.scrapers.twse import get_dividend_policy
+from app.scrapers import get_dividend_policy, recent_performance
 from app.utils.helpers import roc_to_ce
 
 ### 股利政策
