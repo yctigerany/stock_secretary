@@ -1,9 +1,11 @@
 import datetime
 import json
 
+from app.scrapers.histock import recent_performance
 from app.scrapers.twse import get_dividend_policy
 from app.utils.helpers import roc_to_ce
 
+### 股利政策
 def get_formatted_dividend_policy():
     dplist = get_dividend_policy()
     arr = []
@@ -22,3 +24,7 @@ def get_formatted_dividend_policy():
     for i in arr:
         i['Date'] = i['Date'].strftime('%Y-%m-%d')
     return json.dumps(arr, default=lambda o: o.encode(), indent=4, ensure_ascii=False)
+
+### 個股近期表現
+def get_recent_performance(code: str):
+    return json.dumps(recent_performance(code), indent=4, ensure_ascii=False)
