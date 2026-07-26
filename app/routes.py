@@ -17,3 +17,8 @@ def recent_performance():
         return json.dumps({"error": "Missing 'code' parameter"}), 400
     result = services.get_recent_performance(code)
     return result
+
+### 三大法人買賣超
+@main_bp.route('/institutional_trading', methods=['GET'])
+def institutional_trading():
+    return services.institutional_trading()

@@ -1,12 +1,12 @@
 import datetime
 import json
 
-from app.scrapers import get_dividend_policy, recent_performance
+from app.scrapers import dividend_policy, recent_performance, institutional_trading
 from app.utils.helpers import roc_to_ce
 
 ### 股利政策
 def get_formatted_dividend_policy():
-    dplist = get_dividend_policy()
+    dplist = dividend_policy()
     arr = []
     for dp in dplist:
         date = roc_to_ce(dp['Date'])
@@ -27,3 +27,7 @@ def get_formatted_dividend_policy():
 ### 個股近期表現
 def get_recent_performance(code: str):
     return json.dumps(recent_performance(code), indent=4, ensure_ascii=False)
+
+### 三大法人買賣超
+def get_institutional_trading():
+    return json.dumps(institutional_trading(), indent=4, ensure_ascii=False)
