@@ -1,7 +1,7 @@
 import datetime
 import json
 
-from app.scrapers import dividend_policy, recent_performance, institutional_trading
+from app.scrapers import dividend_policy, recent_performance, institutional_trading, broker8buy
 from app.utils.helpers import roc_to_ce
 
 ### 股利政策
@@ -31,3 +31,7 @@ def get_recent_performance(code: str):
 ### 三大法人買賣超
 def get_institutional_trading():
     return json.dumps(institutional_trading(), indent=4, ensure_ascii=False)
+
+### 八大官股銀行合計買超排名
+def get_broker8buy():
+    return json.dumps(broker8buy(), default=lambda o: o.encode(), indent=4, ensure_ascii=False)

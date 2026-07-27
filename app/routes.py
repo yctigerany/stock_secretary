@@ -22,3 +22,9 @@ def recent_performance():
 @main_bp.route('/institutional_trading', methods=['GET'])
 def institutional_trading():
     return services.institutional_trading()
+
+
+### 八大官股銀行合計買超排名
+@main_bp.route('/broker8buy', methods=['GET'])
+def broker8buy():
+    return services.get_broker8buy()
