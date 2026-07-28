@@ -28,3 +28,8 @@ def institutional_trading():
 @main_bp.route('/broker8buy', methods=['GET'])
 def broker8buy():
     return services.get_broker8buy()
+
+### 八大官股銀行合計賣超排名
+@main_bp.route('/broker8sell', methods=['GET'])
+def broker8sell():
+    return services.get_broker8sell()
