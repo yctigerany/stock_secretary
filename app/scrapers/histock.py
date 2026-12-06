@@ -49,20 +49,6 @@ def broker8buy():
 #endregion
 
 #region 八大官股銀行合計賣超排名
-def broker8buy():
-    source = requests.get("https://histock.tw/stock/broker8.aspx")
-    soup = BeautifulSoup(source.content, "lxml")
-    ul = soup.find('ul', { 'class': 'stock-list' })
-    li = ul.find_all('li')[0:10]
-    arr = []
-    for l in li:
-        span = l.find_all('span')
-        arr.append(Broker8(span[2].text.strip(), span[3].text, span[4].text, span[5].text, span[6].text, span[7].text, span[8].text, span[9].text, span[10].text))
-    return arr
-
-#endregion
-
-#region 八大官股銀行合計賣超排名
 def broker8sell():
     source = requests.get("https://histock.tw/stock/broker8.aspx")
     soup = BeautifulSoup(source.content, "lxml")

@@ -216,3 +216,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# 環境設定(含資料庫密碼)
+.env
+
+# 年報PDF：著作權屬於各公司，而且檔案很大
+data/
+
+# 診斷用的暫存輸出
+headings.txt
+
+# Python
+*.pyc
+.venv/

@@ -29,3 +29,25 @@ class Broker8:
         self.Hncb = Hncb    # 華南永昌
     def encode(self):
         return self.__dict__
+
+
+class Content:
+    def __init__(self, Image: str, Link: str, Header: str, Text: str, Time: str):
+        self.Image = Image
+        self.Link = Link
+        self.Header = Header
+        self.Text = Text
+        self.Time = Time
+    def encode(self):
+        return self.__dict__
+
+class NewsDetail:
+    def __init__(self, Title: str, Link: str, Image: str, Time: str, Author: str, Content: str):
+        self.Title = Title
+        self.Link = Link
+        self.Image = Image
+        self.Time = Time
+        self.Author = Author
+        self.Content = Content    # 段落之間用\n分隔
+    def encode(self):
+        return self.__dict__
