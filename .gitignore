@@ -226,6 +226,7 @@ data/
 
 # 診斷用的暫存輸出
 headings.txt
+yahoo_rank.txt
 
 # Python
 *.pyc
